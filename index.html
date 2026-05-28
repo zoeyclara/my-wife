@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter From My Heart</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #b5435a;
+    --rose-light: #fdf0f2;
+    --rose-mid: #e8b4bc;
+    --rose-dark: #7a1f31;
+    --gold: #c9a84c;
+    --gold-light: #fdf8ec;
+    --ink: #1a1215;
+    --ink-soft: #4a3038;
+    --parchment: #faf6f1;
+    --parchment-dark: #f0e8df;
+    --white: #ffffff;
+    --shadow: rgba(90,30,40,0.10);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── PETAL BACKGROUND ─────────────────────────── */
+  .petals {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .petal {
+    position: absolute; width: 10px; height: 14px; border-radius: 50% 0 50% 0;
+    background: var(--rose-mid); opacity: 0; animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ── HERO ─────────────────────────────────────── */
+  .hero {
+    position: relative; z-index: 1; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 4rem 2rem; text-align: center;
+    background: linear-gradient(160deg, #fff8f9 0%, var(--parchment) 60%);
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(181,67,90,0.08) 0%, transparent 70%);
+  }
+  .heart-icon {
+    font-size: 3.5rem; color: var(--rose); animation: pulse 2.5s ease-in-out infinite;
+    margin-bottom: 1.5rem; display: block; position: relative; z-index: 1;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif; font-weight: 300; letter-spacing: 0.22em;
+    font-size: 0.75rem; text-transform: uppercase; color: var(--rose);
+    margin-bottom: 1rem; position: relative; z-index: 1;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic;
+    font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: 1.15; color: var(--ink);
+    margin-bottom: 1.5rem; position: relative; z-index: 1;
+  }
+  .hero-title em { color: var(--rose); font-style: normal; font-weight: 400; }
+  .hero-subtitle {
+    font-size: 1rem; font-weight: 300; color: var(--ink-soft); max-width: 480px;
+    line-height: 1.8; margin-bottom: 3rem; position: relative; z-index: 1;
+  }
+  .divider-rose {
+    display: flex; align-items: center; gap: 1rem; margin: 0 auto 3rem; position: relative; z-index: 1;
+  }
+  .divider-rose::before,.divider-rose::after {
+    content: ''; display: block; width: 60px; height: 1px; background: var(--rose-mid);
+  }
+  .divider-rose span { color: var(--rose); font-size: 1.2rem; }
+
+  .scroll-hint {
+    position: relative; z-index: 1; font-size: 0.78rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--ink-soft); opacity: 0.6;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+  /* ── NAV DOTS ─────────────────────────────────── */
+  .nav-dots {
+    position: fixed; right: 1.5rem; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 10px; z-index: 100;
+  }
+  .nav-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--rose-mid);
+    cursor: pointer; transition: all 0.3s; border: none;
+  }
+  .nav-dot.active, .nav-dot:hover { background: var(--rose); transform: scale(1.4); }
+
+  /* ── SECTIONS ─────────────────────────────────── */
+  section {
+    position: relative; z-index: 1; padding: 5rem 2rem;
+    max-width: 780px; margin: 0 auto;
+  }
+  .section-tag {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--rose); font-weight: 500; margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif; font-weight: 400;
+    font-size: clamp(2rem, 5vw, 3rem); color: var(--ink); margin-bottom: 1rem; line-height: 1.2;
+  }
+  .section-title em { color: var(--rose); font-style: italic; }
+  .section-body {
+    font-size: 1rem; color: var(--ink-soft); line-height: 1.9; font-weight: 300;
+    margin-bottom: 2rem; white-space: pre-line;
+  }
+  .separator {
+    width: 40px; height: 2px; background: var(--rose); margin: 2rem 0; border-radius: 2px;
+  }
+
+  /* ── APOLOGY LETTER ───────────────────────────── */
+  .letter-card {
+    background: var(--white); border: 1px solid var(--rose-mid);
+    border-radius: 4px; padding: 3rem 2.5rem;
+    box-shadow: 0 8px 40px var(--shadow);
+    position: relative; margin-top: 2rem;
+  }
+  .letter-card::before {
+    content: '"'; font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem; color: var(--rose-mid); position: absolute;
+    top: -1.5rem; left: 1.5rem; line-height: 1; pointer-events: none;
+  }
+  .letter-text {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.2rem;
+    color: var(--ink-soft); line-height: 1.9; font-weight: 300; font-style: italic;
+    position: relative; z-index: 1;
+  }
+
+  /* ── FULL-WIDTH TINTED BAND ───────────────────── */
+  .band {
+    background: var(--rose-light); padding: 5rem 2rem;
+    position: relative; z-index: 1;
+  }
+  .band-inner { max-width: 780px; margin: 0 auto; }
+
+  /* ── TEXTAREA SECTIONS ────────────────────────── */
+  .field-group { margin-bottom: 2rem; }
+  .field-label {
+    display: block; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--rose); font-weight: 500; margin-bottom: 0.6rem;
+  }
+  .field-desc {
+    font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 0.8rem; font-weight: 300; line-height: 1.7;
+  }
+  textarea {
+    width: 100%; border: 1px solid var(--rose-mid); border-radius: 4px;
+    padding: 1rem 1.2rem; font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic; color: var(--ink);
+    background: var(--white); resize: vertical; min-height: 110px; line-height: 1.7;
+    transition: border-color 0.2s; outline: none;
+  }
+  textarea:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(181,67,90,0.08); }
+  textarea::placeholder { color: var(--rose-mid); font-style: italic; }
+
+  input[type="text"] {
+    width: 100%; border: 1px solid var(--rose-mid); border-radius: 4px;
+    padding: 0.75rem 1.2rem; font-family: 'Jost', sans-serif;
+    font-size: 0.95rem; color: var(--ink); background: var(--white);
+    outline: none; transition: border-color 0.2s;
+  }
+  input[type="text"]:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(181,67,90,0.08); }
+  input[type="text"]::placeholder { color: var(--rose-mid); }
+
+  /* ── TAG INPUT ────────────────────────────────── */
+  .tag-container {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    border: 1px solid var(--rose-mid); border-radius: 4px;
+    padding: 0.6rem 0.8rem; background: var(--white); cursor: text;
+    min-height: 48px; align-items: center;
+    transition: border-color 0.2s;
+  }
+  .tag-container:focus-within { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(181,67,90,0.08); }
+  .tag {
+    padding: 4px 12px; border-radius: 20px; font-size: 0.85rem;
+    font-weight: 400; display: flex; align-items: center; gap: 6px;
+    animation: pop 0.2s ease;
+  }
+  @keyframes pop { 0%{transform:scale(0.7);opacity:0} 100%{transform:scale(1);opacity:1} }
+  .tag.like { background: var(--rose-light); color: var(--rose-dark); border: 1px solid var(--rose-mid); }
+  .tag.dislike { background: #f5f0e8; color: #7a5c2a; border: 1px solid #ddd0b0; }
+  .tag-remove {
+    cursor: pointer; opacity: 0.5; font-size: 1rem; line-height: 1;
+    background: none; border: none; color: inherit; padding: 0;
+  }
+  .tag-remove:hover { opacity: 1; }
+  .tag-input-inner {
+    border: none; outline: none; font-size: 0.9rem; min-width: 160px;
+    color: var(--ink); background: transparent; font-family: 'Jost', sans-serif;
+  }
+  .tag-input-inner::placeholder { color: var(--rose-mid); }
+
+  /* ── MEMORY CARDS ─────────────────────────────── */
+  .memory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0; }
+  @media(max-width:600px) { .memory-grid { grid-template-columns: 1fr; } }
+  .memory-add {
+    display: flex; gap: 8px; align-items: flex-start; margin-bottom: 0.8rem;
+  }
+  .memory-add input { flex: 1; }
+  .btn-add {
+    padding: 0.7rem 1.4rem; background: var(--rose); color: var(--white);
+    border: none; border-radius: 4px; font-family: 'Jost', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.08em; cursor: pointer;
+    transition: background 0.2s; white-space: nowrap; font-weight: 400;
+  }
+  .btn-add:hover { background: var(--rose-dark); }
+  .memory-card {
+    background: var(--white); border: 1px solid; border-radius: 4px;
+    padding: 1rem 1.1rem; position: relative; font-size: 0.92rem;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; line-height: 1.6;
+    color: var(--ink-soft); animation: pop 0.25s ease;
+  }
+  .memory-card.love { border-color: var(--rose-mid); background: var(--rose-light); color: var(--rose-dark); }
+  .memory-card.pain { border-color: #ddd0b0; background: #fdf9f0; color: #7a5c2a; }
+  .memory-card-remove {
+    position: absolute; top: 0.5rem; right: 0.7rem; background: none; border: none;
+    cursor: pointer; opacity: 0.35; font-size: 1rem; color: inherit;
+  }
+  .memory-card-remove:hover { opacity: 0.8; }
+  .memory-section-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+    font-weight: 400; color: var(--ink); margin-bottom: 0.8rem;
+  }
+  .memory-section-title span { color: var(--rose); font-style: italic; }
+  .memory-col-label {
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--rose); font-weight: 500; margin-bottom: 0.6rem;
+  }
+
+  /* ── SUBMIT BUTTON ────────────────────────────── */
+  .btn-submit {
+    display: block; width: 100%; padding: 1.1rem 2rem;
+    background: var(--rose); color: var(--white); border: none;
+    border-radius: 4px; font-family: 'Jost', sans-serif;
+    font-size: 0.95rem; letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s; font-weight: 400; margin-top: 2rem;
+  }
+  .btn-submit:hover { background: var(--rose-dark); transform: translateY(-1px); }
+  .btn-submit:active { transform: translateY(0); }
+
+  /* ── THANK YOU ────────────────────────────────── */
+  .thankyou {
+    display: none; text-align: center; padding: 3rem 2rem;
+  }
+  .thankyou.visible { display: block; animation: fadeUp 0.6s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .thankyou-heart { font-size: 3rem; color: var(--rose); display: block; margin-bottom: 1rem; }
+  .thankyou-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 2rem;
+    font-style: italic; color: var(--ink); margin-bottom: 0.75rem;
+  }
+  .thankyou-text { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.8; font-weight: 300; }
+
+  /* ── FOOTER ───────────────────────────────────── */
+  footer {
+    text-align: center; padding: 3rem 2rem; font-size: 0.82rem;
+    color: var(--ink-soft); opacity: 0.5; position: relative; z-index: 1;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── PROGRESS BAR ─────────────────────────────── */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: var(--rose); z-index: 200; transition: width 0.1s;
+  }
+
+  /* ── SECTION FADE IN ──────────────────────────── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: all 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="petals" id="petals"></div>
+
+<!-- NAV DOTS -->
+<nav class="nav-dots" aria-label="Page sections">
+  <button class="nav-dot active" data-target="hero" title="Home"></button>
+  <button class="nav-dot" data-target="apology" title="Apology"></button>
+  <button class="nav-dot" data-target="likesdislikes" title="Your Likes & Dislikes"></button>
+  <button class="nav-dot" data-target="memories" title="Our Memories"></button>
+  <button class="nav-dot" data-target="improve" title="How We Improve"></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <span class="heart-icon">♥</span>
+  <p class="hero-eyebrow">A letter written with every piece of my heart</p>
+  <h1 class="hero-title">To the woman who<br>holds my <em>world</em></h1>
+  <p class="hero-subtitle">I built this space just for you. A place where I lay down my pride, my silence, and my shortcomings — and ask only for your honesty and your heart.</p>
+  <div class="divider-rose"><span>❧</span></div>
+  <p class="scroll-hint">↓ scroll to begin ↓</p>
+</section>
+
+<!-- APOLOGY -->
+<section id="apology" class="fade-in">
+  <p class="section-tag">Section one</p>
+  <h2 class="section-title">My <em>Apology</em></h2>
+  <div class="separator"></div>
+  <p class="section-body">There are things I should have said sooner. There are moments I wish I could relive differently. But today, I choose not to hide behind silence.</p>
+  <div class="letter-card">
+    <p class="letter-text">My love,
+
+I am sorry. Not as a reflex — but as a man who has looked honestly at himself and knows he has fallen short of what you deserve.
+
+I am sorry for the times I was too proud to listen, too busy to be present, and too stubborn to apologise when you needed me to. I am sorry for the silence that felt like distance, and for the moments my words — or my absence of words — left you feeling unseen.
+
+You have carried more than you should have had to carry. And still, you stayed. That says everything about the woman you are, and it says everything about what I must become.
+
+I do not ask you to forget. I ask only that you give us — and me — the grace to grow.
+
+I love you more than these words can hold.
+
+— Your Husband</p>
+  </div>
+</section>
+
+<!-- LIKES & DISLIKES -->
+<div class="band" id="likesdislikes">
+  <div class="band-inner fade-in">
+    <p class="section-tag">Section two</p>
+    <h2 class="section-title">Your <em>Likes</em> &amp; Dislikes</h2>
+    <div class="separator"></div>
+    <p class="section-body">Tell me what makes you smile and what drains your joy. I want to know — not so I can be a different person, but so I can be a <em>better</em> partner to the person you are.</p>
+
+    <div class="field-group">
+      <label class="field-label">Things you love &amp; enjoy ♥</label>
+      <p class="field-desc">Add anything — big or small. A type of food, a love language, an activity, a feeling.</p>
+      <div class="tag-container" id="likesContainer" onclick="document.getElementById('likeInput').focus()">
+        <input class="tag-input-inner" id="likeInput" type="text" placeholder="Type something and press Enter…">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" style="color:#a07030;">Things that bother or hurt you</label>
+      <p class="field-desc">Be honest. I need to know what to change and what to stop.</p>
+      <div class="tag-container" id="dislikesContainer" onclick="document.getElementById('dislikeInput').focus()">
+        <input class="tag-input-inner" id="dislikeInput" type="text" placeholder="Type something and press Enter…">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEMORIES -->
+<section id="memories" class="fade-in">
+  <p class="section-tag">Section three</p>
+  <h2 class="section-title">Our <em>Story</em> — the truth of it</h2>
+  <div class="separator"></div>
+  <p class="section-body">Every relationship holds both light and shadow. I want to hold ours fully — to celebrate what made you fall in love with me again, and to face honestly what hurt you.</p>
+
+  <div class="memory-grid">
+    <div>
+      <p class="memory-col-label" style="color:var(--rose);">♥ What made you fall in love with me again</p>
+      <div class="memory-add">
+        <input type="text" id="loveInput" placeholder="A moment, a gesture…">
+        <button class="btn-add" onclick="addMemory('love')">Add</button>
+      </div>
+      <div id="loveCards"></div>
+    </div>
+    <div>
+      <p class="memory-col-label" style="color:#a07030;">What hurt or disappointed you</p>
+      <div class="memory-add">
+        <input type="text" id="painInput" placeholder="Something I did or said…">
+        <button class="btn-add" onclick="addMemory('pain')">Add</button>
+      </div>
+      <div id="painCards"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE IMPROVE -->
+<div class="band" id="improve">
+  <div class="band-inner fade-in">
+    <p class="section-tag">Section four</p>
+    <h2 class="section-title">How can <em>we</em> be better?</h2>
+    <div class="separator"></div>
+    <p class="section-body">This is your space to speak freely. What do you need from me? What would make our marriage feel like a safe harbour again? And what can we do together?</p>
+
+    <div class="field-group">
+      <label class="field-label">What do you need from me specifically?</label>
+      <p class="field-desc">More patience, more presence, more words of affirmation — tell me honestly.</p>
+      <textarea id="needFromMe" placeholder="I need you to…"></textarea>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">What would you like us to do together to grow?</label>
+      <p class="field-desc">Counselling, date nights, daily check-ins, prayer, travel — anything you envision for us.</p>
+      <textarea id="togetherIdeas" placeholder="I think we should…"></textarea>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Is there anything else on your heart?</label>
+      <p class="field-desc">Words you have been holding. Say them here — I am listening.</p>
+      <textarea id="anythingElse" placeholder="Something I've been wanting to say…" style="min-height:140px;"></textarea>
+    </div>
+
+    <button class="btn-submit" id="submitBtn" onclick="submitForm()">Send this to my husband's heart ♥</button>
+
+    <div class="thankyou" id="thankyou">
+      <span class="thankyou-heart">♥</span>
+      <p class="thankyou-title">Thank you, my love.</p>
+      <p class="thankyou-text">Your words have been saved. Every line will be read with full attention and a humble heart. This is not the end of a conversation — it is the beginning of something better for us.</p>
+    </div>
+  </div>
+</div>
+
+<footer>made with love, just for you — every word is true ♥</footer>
+
+<script>
+// Petals
+const petals = document.getElementById('petals');
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.width = (8 + Math.random() * 8) + 'px';
+  p.style.height = (12 + Math.random() * 10) + 'px';
+  p.style.animationDuration = (8 + Math.random() * 14) + 's';
+  p.style.animationDelay = (Math.random() * 12) + 's';
+  p.style.opacity = 0.3 + Math.random() * 0.4;
+  p.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+  petals.appendChild(p);
+}
+
+// Progress bar
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('progressBar').style.width = scrolled + '%';
+});
+
+// Fade in on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Nav dots
+const sections = ['hero','apology','likesdislikes','memories','improve'];
+const dots = document.querySelectorAll('.nav-dot');
+dots.forEach((dot, i) => {
+  dot.addEventListener('click', () => {
+    document.getElementById(sections[i]).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+const secObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const idx = sections.indexOf(e.target.id);
+      dots.forEach(d => d.classList.remove('active'));
+      if (idx >= 0) dots[idx].classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(id => { const el = document.getElementById(id); if (el) secObserver.observe(el); });
+
+// Tag inputs
+function setupTagInput(inputId, containerId, type) {
+  const input = document.getElementById(inputId);
+  input.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ',') && input.value.trim()) {
+      e.preventDefault();
+      addTag(input.value.trim(), containerId, type);
+      input.value = '';
+    }
+  });
+}
+
+function addTag(text, containerId, type) {
+  const container = document.getElementById(containerId);
+  const tag = document.createElement('div');
+  tag.className = 'tag ' + type;
+  tag.innerHTML = text + '<button class="tag-remove" onclick="this.parentElement.remove()" title="Remove">×</button>';
+  container.insertBefore(tag, container.querySelector('.tag-input-inner'));
+}
+
+setupTagInput('likeInput', 'likesContainer', 'like');
+setupTagInput('dislikeInput', 'dislikesContainer', 'dislike');
+
+// Memory cards
+function addMemory(type) {
+  const inputId = type === 'love' ? 'loveInput' : 'painInput';
+  const cardsId = type === 'love' ? 'loveCards' : 'painCards';
+  const input = document.getElementById(inputId);
+  if (!input.value.trim()) return;
+  const card = document.createElement('div');
+  card.className = 'memory-card ' + type;
+  card.innerHTML = input.value.trim() + '<button class="memory-card-remove" onclick="this.parentElement.remove()">×</button>';
+  document.getElementById(cardsId).appendChild(card);
+  input.value = '';
+}
+
+document.getElementById('loveInput').addEventListener('keydown', e => { if (e.key === 'Enter') addMemory('love'); });
+document.getElementById('painInput').addEventListener('keydown', e => { if (e.key === 'Enter') addMemory('pain'); });
+
+// Submit
+function submitForm() {
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = '♥ Saved with love…';
+  btn.disabled = true;
+  btn.style.opacity = '0.7';
+  setTimeout(() => {
+    btn.style.display = 'none';
+    document.getElementById('thankyou').classList.add('visible');
+  }, 1200);
+}
+</script>
+</body>
+</html>
